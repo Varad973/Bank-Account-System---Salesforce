@@ -1,0 +1,30 @@
+<apex:page controller="BankAccountController">
+    <apex:form>
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Bank Account Management System">
+
+            <!-- Add Account Section -->
+            <apex:pageBlockSection title="Add New Bank Account" columns="1">
+                <apex:inputField value="{!acc.Customer_Name__c}"/>
+                <apex:inputField value="{!acc.Email__c}"/>
+                <apex:inputField value="{!acc.Date_of_Birth__c}"/>
+                <apex:inputField value="{!acc.Account_Type__c}"/>
+                <apex:inputField value="{!acc.Balance__c}"/>
+                <apex:commandButton action="{!saveAccount}" value="Add Account" reRender="accTable"/>
+            </apex:pageBlockSection>
+
+            <!-- View Accounts Section -->
+            <apex:pageBlockSection title="All Bank Accounts" columns="1" id="accTable">
+                <apex:pageBlockTable value="{!accList}" var="a">
+                    <apex:column value="{!a.Name}" headerValue="Account No"/>
+                    <apex:column value="{!a.Customer_Name__c}" headerValue="Customer Name"/>
+                    <apex:column value="{!a.Email__c}" headerValue="Email"/>
+                    <apex:column value="{!a.Account_Type__c}" headerValue="Account Type"/>
+                    <apex:column value="{!a.Balance__c}" headerValue="Balance"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
